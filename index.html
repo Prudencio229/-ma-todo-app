@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Une application Todo simple pour organiser ses tâches.">
+  <title>Ma Todo — Organisez votre journée</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">MON ESPACE PRODUCTIVITÉ</p>
+      <h1>Mes tâches<span>.</span></h1>
+      <p class="subtitle">Une petite étape à la fois. Organisez votre journée sereinement.</p>
+    </header>
+
+    <section class="panel" aria-label="Gestion des tâches">
+      <form id="todo-form" class="add-form">
+        <label class="sr-only" for="todo-input">Nouvelle tâche</label>
+        <input id="todo-input" type="text" placeholder="Que devez-vous faire ?" maxlength="120" required>
+        <button type="submit">Ajouter <span aria-hidden="true">＋</span></button>
+      </form>
+
+      <div class="toolbar">
+        <p id="task-count" aria-live="polite">0 tâche</p>
+        <div class="filters" role="group" aria-label="Filtrer les tâches">
+          <button class="filter active" data-filter="all" type="button">Toutes</button>
+          <button class="filter" data-filter="active" type="button">À faire</button>
+          <button class="filter" data-filter="completed" type="button">Terminées</button>
+        </div>
+      </div>
+
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="empty-state" class="empty-state">Aucune tâche ici. Ajoutez votre première tâche ! ✨</p>
+      <button id="clear-completed" class="clear-button" type="button">Supprimer les tâches terminées</button>
+    </section>
+    <footer>Vos tâches sont enregistrées automatiquement sur cet appareil.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
